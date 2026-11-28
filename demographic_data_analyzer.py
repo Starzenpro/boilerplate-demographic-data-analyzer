@@ -1,7 +1,9 @@
+from pathlib import Path
+
 import pandas as pd
 
-def calculate_demographic_data():
-    df = pd.read_csv('adult.data.csv')
+def calculate_demographic_data(print_data=True):
+    df = pd.read_csv(Path(__file__).with_name("adult.data.csv"))
     
     # Question 1: Race count
     race_count = df['race'].value_counts()
@@ -38,7 +40,7 @@ def calculate_demographic_data():
         ['occupation'].value_counts().idxmax()
     )
     
-    return {
+    result = {
         'race_count': race_count,
         'average_age_men': average_age_men,
         'percentage_bachelors': percentage_bachelors,
@@ -50,3 +52,8 @@ def calculate_demographic_data():
         'highest_earning_country_percentage': highest_earning_country_percentage,
         'top_IN_occupation': top_IN_occupation
     }
+
+    if print_data:
+        for name, value in result.items():
+            print(f"{name.replace('_', ' ').capitalize()}: {value}")
+    return result
